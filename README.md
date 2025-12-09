@@ -1,8 +1,8 @@
-# EASI
+# EASI 数据可视化工具
 
-<b>Holistic Evaluation of Multimodal LLMs on Spatial Intelligence</b>
+<b>空间智能多模态大模型评估数据可视化平台</b>
 
-English | [简体中文](README_CN.md) 
+[English](README.md) | 简体中文
 
 <p align="center">
     <a href="https://arxiv.org/abs/2508.13142" target="_blank">
@@ -11,104 +11,316 @@ English | [简体中文](README_CN.md)
     <a href="https://huggingface.co/spaces/lmms-lab-si/EASI-Leaderboard" target="_blank">
         <img alt="Data" src="https://img.shields.io/badge/%F0%9F%A4%97%20_EASI-Leaderboard-ffc107?color=ffc107&logoColor=white" height="20" />
     </a>
-    <a href="https://github.com/EvolvingLMMs-Lab/EASI/blob/main/LICENSE"><img src="https://img.shields.io/github/license/EvolvingLMMs-Lab/EASI?style=flat"></a>
 </p>
 
-## Overview
+## 📋 概述
 
-EASI conceptualizes a comprehensive taxonomy of spatial tasks that unifies existing benchmarks and a standardized protocol for the fair evaluation of state-of-the-art proprietary and open-source models.
+本项目提供两个强大的数据可视化工具，用于浏览和分析 EASI 空间智能评估数据集：
 
-Key features include:
+- **`eval_vis`** - 通用 QA 数据集可视化系统（Flask Web 应用）
+- **`vis_mmsi`** - MMSI Bench 数据可视化平台（Streamlit 应用）
 
-- Supports the evaluation of **state-of-the-art Spatial Intelligence models**.
-- Systematically collects and integrates **evolving Spatial Intelligence benchmarks**.
-- Proposes a **standardized testing protocol** to ensure fair evaluation and enable cross-benchmark comparisons.
+## 🎯 工具对比
 
-## 🗓️ News
-
-🌟 **[2025-11-21]**
-[EASI v0.1.1](https://github.com/EvolvingLMMs-Lab/EASI/releases/tag/0.1.1) is released. Major updates include:
-
-- **Expanded model support**  
-  Added **9 new Spatial Intelligence models**, increasing total from **7 → 16**:
-    - **SenseNova-SI 1.1 Series**  
-        - [SenseNova-SI-1.1-InternVL3-8B](https://huggingface.co/sensenova/SenseNova-SI-1.1-InternVL3-8B)  
-        - [SenseNova-SI-1.1-InternVL3-2B](https://huggingface.co/sensenova/SenseNova-SI-1.1-InternVL3-2B)
-    - SpaceR: [SpaceR-7B](https://huggingface.co/RUBBISHLIKE/SpaceR)
-    - VST Series: [VST-3B-SFT](https://huggingface.co/rayruiyang/VST-3B-SFT), [VST-7B-SFT](https://huggingface.co/rayruiyang/VST-7B-SFT)
-    - Cambrian-S series: [Cambrian-S-0.5B](https://huggingface.co/nyu-visionx/Cambrian-S-0.5B), [Cambrian-S-1.5B](https://huggingface.co/nyu-visionx/Cambrian-S-1.5B), [Cambrian-S-3B](https://huggingface.co/nyu-visionx/Cambrian-S-3B), [Cambrian-S-7B](https://huggingface.co/nyu-visionx/Cambrian-S-7B)
-
-- **Expanded benchmark support**  
-  Added **1 new image–video benchmark**, increasing total from **6 → 7**:
-    - [**VSI-Bench-Debiased**](https://vision-x-nyu.github.io/thinking-in-space.github.io/)
+| 特性 | eval_vis | vis_mmsi |
+|------|----------|----------|
+| **框架** | Flask | Streamlit |
+| **支持格式** | 多格式适配器（SITE-Bench、自定义格式等） | TSV 格式（MMSI Bench） |
+| **图像处理** | 支持本地路径、相对路径、Base64 | Base64 编码 |
+| **视图模式** | 列表视图 + 详细视图 | 卡片视图 + 表格视图 |
+| **搜索功能** | 全文搜索 + 分类筛选 | 关键词搜索 + 类别筛选 |
+| **数据导出** | API 接口 | CSV/TXT 导出 |
+| **适用场景** | 多源数据集、复杂格式 | MMSI Bench 专用 |
 
 ---
 
+## 🚀 快速开始
 
-🌟 **[2025-11-07]** [EASI v0.1.0](https://github.com/EvolvingLMMs-Lab/EASI/releases/tag/0.1.0) is released. Major updates include:
-- Supports 7 recent Spatial Intelligence models:
-    - SenseNova-SI Family: [SenseNova-SI-InternVL3-8B](https://huggingface.co/sensenova/SenseNova-SI-InternVL3-8B), [SenseNova-SI-InternVL3-2B](https://huggingface.co/collections/sensenova/sensenova-si)
-    - MindCube Family: [MindCube-3B-RawQA-SFT](https://huggingface.co/MLL-Lab/MindCube-Qwen2.5VL-RawQA-SFT), [MindCube-3B-Aug-CGMap-FFR-Out-SFT](https://huggingface.co/MLL-Lab/MindCube-Qwen2.5VL-Aug-CGMap-FFR-Out-SFT),[MindCube-3B-Plain-CGMap-FFR-Out-SFT](https://huggingface.co/MLL-Lab/MindCube-Qwen2.5VL-Plain-CGMap-FFR-Out-SFT)
-    - SpatialLadder: [SpatialLadder-3B](https://huggingface.co/hongxingli/SpatialLadder-3B)
-    - SpatialMLLM: [SpatialMLLM-4B](https://diankun-wu.github.io/Spatial-MLLM/)
-- Supports 6 recent Spatial Intelligence benchmarks:
-    - 4 image-based benchmarks: [MindCube](https://mind-cube.github.io/), [ViewSpatial](https://zju-real.github.io/ViewSpatial-Page/), [EmbSpatial](https://github.com/mengfeidu/EmbSpatial-Bench) and [MMSI(no circular evaluation)](https://arxiv.org/abs/2505.23764)
-    - 2 image-and-video benchmarks: [VSI-Bench](https://vision-x-nyu.github.io/thinking-in-space.github.io/) and [SITE-Bench](https://wenqi-wang20.github.io/SITE-Bench.github.io/)
-- Introduces a standardized testing protocol as outlined in [EASI](https://arxiv.org/pdf/2508.13142)
+### 方案 1：使用 eval_vis（推荐用于多格式数据）
 
-
-## 🛠️ QuickStart
-### Installation
-```bash
-git clone --recursive https://github.com/EvolvingLMMs-Lab/EASI.git
-cd EASI
-pip install -e ./VLMEvalKit
-```
-
-### Configuration
-**VLM Configuration**: All VLMs are configured in `vlmeval/config.py`. During evaluation, you should use the model name specified in `supported_VLM` in `vlmeval/config.py` to select the VLM. Make sure you can successfully infer with the VLM before starting the evaluation with the following command `vlmutil check {MODEL_NAME}`.
-
-**Benchmark Configuration**: The full list of supported Benchmarks can be found in the official VLMEvalKit documentation [VLMEvalKit Supported Benchmarks (Feishu)](https://aicarrier.feishu.cn/wiki/Qp7wwSzQ9iK1Y6kNUJVcr6zTnPe?table=tblsdEpLieDoCxtb&view=vewa8sGZrY). For the [EASI Leaderboard](https://huggingface.co/spaces/lmms-lab-si/easi-leaderboard), the following Benchmarks are currently supported:
-| Benchmark   | Evaluation settings          |
-|-------------|------------------------------|
-| [VSI-Bench](https://huggingface.co/datasets/nyu-visionx/VSI-Bench) | [VSI-Bench_origin_32frame](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/VSI-Bench.tsv)  |
-|             |  [VSI-Bench-Debiased_origin_32frame](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/VSI-Bench-Debiased.tsv)             |
-| [SITE-Bench](https://huggingface.co/datasets/franky-veteran/SITE-Bench)  | [SiteBenchImage](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/SiteBenchImage.tsv)        |
-|             |  [SiteBenchVideo_32frame](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/SiteBenchVideo.tsv)             |
-| [MMSI-Bench](https://huggingface.co/datasets/RunsenXu/MMSI-Bench)  | [MMSIBench_wo_circular](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/MMSIBench_wo_circular.tsv)        |
-| [MindCube](https://huggingface.co/datasets/MLL-Lab/MindCube)    | [MindCubeBench_tiny_raw_qa](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/MindCubeBench_tiny_raw_qa.tsv)    |
-|             | [MindCubeBench_raw_qa](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/MindCubeBench_raw_qa.tsv)         |
-| [ViewSpatial](https://huggingface.co/datasets/lidingm/ViewSpatial-Bench) | [ViewSpatialBench](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/ViewSpatialBench.tsv)            |
-| [EmbSpatial](https://huggingface.co/datasets/FlagEval/EmbSpatial-Bench)  | [EmbSpatialBench](https://huggingface.co/datasets/lmms-lab-si/EASI-Leaderboard-Data/resolve/main/EmbSpatialBench.tsv)             |
-
-
-### Evaluation
-**General command**
-```bash
-python run.py --data {BENCHMARK_NAME} --model {MODEL_NAME} --verbose --reuse
-```
-See `run.py` for the full list of arguments.
-
-**Example** 
-
-Evaluate `SenseNova-SI-1.1-InternVL3-8B` on `MindCubeBench_tiny_raw_qa`:
+#### 1️⃣ 安装依赖
 
 ```bash
-python run.py --data MindCubeBench_tiny_raw_qa \
-              --model SenseNova-SI-1.1-InternVL3-8B \
-              --verbose --reuse
+cd /mnt/dolphinfs/ssd_pool/docker/user/hadoop-hldy-nlp/3A/multimodal/lihao205/EASI/eval_vis
+pip install -r requirements.txt
 ```
 
+#### 2️⃣ 启动服务
 
-## 🖊️ Citation
+```bash
+# 方式一：直接运行
+python run.py
 
-Spatial intelligence is a rapidly evolving field. Our evaluation scope has expanded beyond GPT-5 to include a broader range of models, leading us to update the paper's title to [*Holistic Evaluation of Multimodal LLMs on Spatial Intelligence*](https://arxiv.org/abs/2508.13142). For consistency, however, the BibTeX below retains the original title for reference.
+# 方式二：指定主机和端口
+python run.py --host 0.0.0.0 --port 5000
 
-```bib
-@article{easi2025,
-  title={Has gpt-5 achieved spatial intelligence? an empirical study},
-  author={Cai, Zhongang and Wang, Yubo and Sun, Qingping and Wang, Ruisi and Gu, Chenyang and Yin, Wanqi and Lin, Zhiqian and Yang, Zhitao and Wei, Chen and Shi, Xuanke and Deng, Kewang and Han, Xiaoyang and Chen, Zukai and Li, Jiaqi and Fan, Xiangyu and Deng, Hanming and Lu, Lewei and Li, Bo and Liu, Ziwei and Wang, Quan and Lin, Dahua and Yang, Lei},
-  journal={arXiv preprint arXiv:2508.13142},
-  year={2025}
+# 方式三：使用 conda 环境
+conda activate /mnt/dolphinfs/ssd_pool/docker/user/hadoop-hldy-nlp/3A/multimodal/lihao205/envs/sft
+python run.py
+```
+
+#### 3️⃣ 访问应用
+
+打开浏览器访问：`http://localhost:5000`
+
+#### 4️⃣ 加载数据
+
+1. 在左侧面板输入 JSON 文件路径
+2. 选择数据格式（默认为 SITE-Bench）
+3. 可选：输入图片基础路径
+4. 可选：设置加载数量限制
+5. 点击"加载数据"按钮
+
+---
+
+### 方案 2：使用 vis_mmsi（MMSI Bench 专用）
+
+#### 1️⃣ 安装依赖
+
+```bash
+cd /mnt/dolphinfs/ssd_pool/docker/user/hadoop-hldy-nlp/3A/multimodal/lihao205/EASI/vis_mmsi
+pip install -r requirements.txt
+```
+
+#### 2️⃣ 启动应用
+
+```bash
+# 方式一：直接运行
+streamlit run app.py
+
+# 方式二：使用启动脚本
+bash run.sh
+
+# 方式三：指定端口
+streamlit run app.py --server.port 8501
+```
+
+#### 3️⃣ 访问应用
+
+应用将自动在浏览器中打开，默认地址为 `http://localhost:8501`
+
+---
+
+## 📖 详细使用指南
+
+### eval_vis 功能说明
+
+#### 数据加载
+
+支持多种数据格式：
+
+**SITE-Bench 格式**
+```json
+[
+  {
+    "question": "问题文本",
+    "options": ["<image>", "<image>", "<image>"],
+    "answer": "A",
+    "category": "类别名称",
+    "dataset": "数据集名称",
+    "visual": [
+      "path/to/image1.jpg",
+      "path/to/image2.jpg",
+      "path/to/image3.jpg"
+    ]
+  }
+]
+```
+
+**自定义格式**
+```python
+from eval_vis.format_adapter import GenericAdapter, register_format
+
+adapter = GenericAdapter(
+    question_key='q',
+    options_key='opts',
+    answer_key='ans',
+    category_key='cat',
+    dataset_key='ds',
+    visual_key='imgs'
+)
+register_format(adapter)
+```
+
+#### 浏览和筛选
+
+- **列表视图**：查看所有数据项的摘要
+- **详细视图**：点击列表项查看完整信息
+- **按类别筛选**：从下拉菜单选择特定类别
+- **按数据集筛选**：从下拉菜单选择特定数据集
+- **全文搜索**：在搜索框输入关键词，实时过滤结果
+
+#### 统计信息
+
+统计面板显示：
+- 总项数
+- 类别数和分布
+- 数据集数和分布
+- 平均问题长度
+- 答案分布
+- 选项数分布
+
+---
+
+### vis_mmsi 功能说明
+
+#### 侧边栏功能
+
+1. **数据统计**：显示总样本数和类别数
+2. **类别筛选**：选择特定类别进行查看
+3. **搜索功能**：在问题和答案中搜索关键词
+4. **索引范围**：通过滑块选择要查看的数据范围
+5. **类别分布图**：可视化各类别的样本数量
+
+#### 主界面功能
+
+1. **显示模式切换**
+   - **卡片视图**：详细展示每个样本，包括图像、问题、答案和选项
+   - **表格视图**：以表格形式展示数据，可自定义显示列
+
+2. **分页浏览**：在卡片视图中支持分页，可自定义每页显示数量
+
+3. **数据导出**
+   - 导出筛选后的数据为 CSV 格式
+   - 导出统计信息为 TXT 格式
+
+---
+
+## 🔧 API 端点（eval_vis）
+
+### POST /api/load
+加载 JSON 数据文件
+
+**请求体：**
+```json
+{
+  "json_path": "/path/to/data.json",
+  "base_path": "/path/to/images",
+  "format": "site_bench",
+  "limit": 1000
 }
 ```
+
+### GET /api/item/<index>
+获取指定索引的数据项详情
+
+### GET /api/items
+获取数据项列表（支持分页和筛选）
+
+**查询参数：**
+- `category`: 按类别筛选
+- `dataset`: 按数据集筛选
+- `limit`: 每页项数
+- `offset`: 分页偏移
+
+### GET /api/statistics
+获取数据集统计信息
+
+### GET /api/search
+搜索数据项
+
+**查询参数：**
+- `q`: 搜索关键词
+- `limit`: 返回结果数量
+
+### GET /api/formats
+获取可用的数据格式列表
+
+---
+
+## 📁 项目结构
+
+```
+EASI/
+├── eval_vis/                    # QA 数据集可视化系统
+│   ├── app.py                   # Flask 应用主文件
+│   ├── run.py                   # 启动脚本
+│   ├── format_adapter.py        # 格式适配器系统
+│   ├── data_loader.py           # 数据加载器
+│   ├── image_loader.py          # 图像加载器
+│   ├── statistics.py            # 统计计算模块
+│   ├── requirements.txt         # Python 依赖
+│   ├── templates/
+│   │   └── index.html          # 主页面
+│   └── static/
+│       ├── style.css           # 样式表
+│       └── app.js              # 前端 JavaScript
+│
+└── vis_mmsi/                    # MMSI Bench 数据可视化平台
+    ├── app.py                   # Streamlit 应用
+    ├── requirements.txt         # Python 依赖
+    ├── run.sh                   # 启动脚本
+    └── README.md               # 详细文档
+```
+
+---
+
+## 💡 使用示例
+
+### 示例 1：加载 SITE-Bench 数据
+
+```bash
+cd eval_vis
+python run.py --port 5000
+```
+
+然后在 Web 界面中：
+1. 输入 JSON 文件路径：`/path/to/site_bench.json`
+2. 选择格式：`site_bench`
+3. 输入图片路径：`/path/to/images`
+4. 点击"加载数据"
+
+### 示例 2：加载 MMSI Bench 数据
+
+```bash
+cd vis_mmsi
+streamlit run app.py
+```
+
+应用会自动加载配置的 MMSI Bench 数据集。
+
+---
+
+## ⚙️ 性能优化建议
+
+1. **大数据集**：使用 `limit` 参数限制初始加载数量
+2. **图片加载**：系统自动调整图片大小到 800px 以优化加载速度
+3. **搜索性能**：对于超大数据集，考虑使用后端搜索索引
+
+---
+
+## 🐛 故障排除
+
+### 图片无法加载
+- 检查图片路径是否正确
+- 确保提供了正确的基础路径
+- 验证图片文件是否存在且可读
+
+### 数据加载失败
+- 检查 JSON 文件格式是否正确
+- 验证选择的数据格式是否匹配
+- 查看浏览器控制台的错误信息
+
+### 性能问题
+- 减少加载的数据项数量
+- 清除浏览器缓存
+- 检查服务器资源使用情况
+
+---
+
+## 📚 相关资源
+
+- [EASI 论文](https://arxiv.org/abs/2508.13142)
+- [EASI Leaderboard](https://huggingface.co/spaces/lmms-lab-si/EASI-Leaderboard)
+- [MMSI Bench 数据集](https://huggingface.co/datasets/RunsenXu/MMSI-Bench)
+- [SITE-Bench 数据集](https://huggingface.co/datasets/franky-veteran/SITE-Bench)
+
+---
+
+## 📝 许可证
+
+MIT License
+
+## 🤝 贡献
+
+欢迎提交问题和改进建议！
