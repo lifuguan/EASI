@@ -1,0 +1,1 @@
+/mnt/dolphinfs/ssd_pool/docker/user/hadoop-hldy-nlp/3A/multimodal/lihao205/EASI/VLMEvalKit/./outputs/VST-3B-SFT/T20251128_G3a6d0a1c/VST-3B-SFT_MindCubeBench_tiny_raw_qa_PREV.pkl

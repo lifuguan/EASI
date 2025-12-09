@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA 数据集可视化</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 QA 数据集可视化系统</h1>
+                <p class="subtitle">支持多格式JSON标注，实时统计和交互式浏览</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Data Loading Section -->
+                <section class="panel">
+                    <h2>📁 加载数据</h2>
+                    <div class="form-group">
+                        <label for="json-path">JSON 文件路径</label>
+                        <input type="text" id="json-path" placeholder="/path/to/data.json" 
+                               value="/home/hadoop-aipnlp/.cache/huggingface/hub/datasets--franky-veteran--SITE-Bench/snapshots/076ffb4b57b48ca39fed3f466a2d7e2755754efb/image_test.json">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="base-path">图片基础路径 (可选)</label>
+                        <input type="text" id="base-path" placeholder="/path/to/images">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="format">数据格式</label>
+                        <select id="format">
+                            <option value="site_bench">SITE-Bench</option>
+                            <option value="tsv_base64">TSV Base64</option>
+                            <option value="generic">通用格式</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="limit">加载数量限制 (可选)</label>
+                        <input type="number" id="limit" placeholder="不限制" min="1">
+                    </div>
+                    
+                    <button id="load-btn" class="btn btn-primary">加载数据</button>
+                    <div id="load-status" class="status-message"></div>
+                </section>
+
+                <!-- Filters Section -->
+                <section class="panel" id="filters-section" style="display: none;">
+                    <h2>🔍 筛选</h2>
+                    
+                    <div class="form-group">
+                        <label for="category-filter">类别</label>
+                        <select id="category-filter">
+                            <option value="">全部</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dataset-filter">数据集</label>
+                        <select id="dataset-filter">
+                            <option value="">全部</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="search-input">搜索问题</label>
+                        <input type="text" id="search-input" placeholder="输入关键词...">
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section class="panel" id="stats-section" style="display: none;">
+                    <h2>📈 统计信息</h2>
+                    <div id="stats-content" class="stats-content"></div>
+                </section>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <!-- Item List -->
+                <section class="panel" id="list-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>📋 数据列表</h2>
+                        <div class="pagination-info">
+                            <span id="item-count">0</span> 项
+                        </div>
+                    </div>
+                    
+                    <div id="items-list" class="items-list"></div>
+                    
+                    <div class="pagination">
+                        <button id="prev-btn" class="btn btn-small">上一页</button>
+                        <span id="page-info">第 1 页</span>
+                        <button id="next-btn" class="btn btn-small">下一页</button>
+                    </div>
+                </section>
+
+                <!-- Item Detail -->
+                <section class="panel" id="detail-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>📝 详细信息</h2>
+                        <button id="back-btn" class="btn btn-small">返回列表</button>
+                    </div>
+                    
+                    <div class="detail-content">
+                        <!-- Question -->
+                        <div class="detail-section">
+                            <h3>问题</h3>
+                            <p id="detail-question" class="question-text"></p>
+                        </div>
+
+                        <!-- Images -->
+                        <div class="detail-section">
+                            <h3>图片选项</h3>
+                            <div id="images-container" class="images-container"></div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="detail-section">
+                            <h3>选项</h3>
+                            <div id="options-container" class="options-container"></div>
+                        </div>
+
+                        <!-- Answer -->
+                        <div class="detail-section">
+                            <h3>答案</h3>
+                            <div class="answer-box">
+                                <span id="detail-answer" class="answer-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Metadata -->
+                        <div class="detail-section">
+                            <h3>元数据</h3>
+                            <div class="metadata-grid">
+                                <div class="metadata-item">
+                                    <span class="label">类别:</span>
+                                    <span id="detail-category" class="value"></span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="label">数据集:</span>
+                                    <span id="detail-dataset" class="value"></span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="label">图片数量:</span>
+                                    <span id="detail-image-count" class="value"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="detail-navigation">
+                            <button id="prev-item-btn" class="btn btn-small">上一项</button>
+                            <span id="item-index-info">1 / 1</span>
+                            <button id="next-item-btn" class="btn btn-small">下一项</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Welcome Section -->
+                <section class="panel" id="welcome-section">
+                    <div class="welcome-content">
+                        <h2>👋 欢迎使用 QA 数据集可视化系统</h2>
+                        <p>这是一个功能强大的工具，用于可视化和分析QA数据集。</p>
+                        
+                        <h3>功能特性：</h3>
+                        <ul>
+                            <li>✅ 支持多种JSON标注格式（可扩展）</li>
+                            <li>✅ 实时统计数据集指标</li>
+                            <li>✅ 交互式浏览QA和对应图片</li>
+                            <li>✅ 按类别和数据集筛选</li>
+                            <li>✅ 快速搜索功能</li>
+                            <li>✅ 详细的元数据展示</li>
+                        </ul>
+                        
+                        <h3>快速开始：</h3>
+                        <ol>
+                            <li>在左侧输入JSON文件路径</li>
+                            <li>选择数据格式（默认为SITE-Bench）</li>
+                            <li>点击"加载数据"按钮</li>
+                            <li>浏览统计信息和数据列表</li>
+                            <li>点击列表项查看详细信息</li>
+                        </ol>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
